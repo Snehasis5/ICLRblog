@@ -29,7 +29,7 @@ toc:
   - name: Introduction
   - name: A Taxonomy of Steganography
     subsections:
-      - name: Four Families of Hidden Reasoning
+      - name: Forms of Hidden Reasoning
       - name: The Cost of Concealment
   - name: Capability versus Propensity
   - name: The Capability Frontier
@@ -91,12 +91,12 @@ The steganographic gap provides a principled means of measurement. However, any 
 
 The terms *hidden reasoning* and *steganography* have so far been used interchangeably. **We argue that they are not the same.** The transformer architecture has well-known limits on what can be inspected and therefore some reasoning stays hidden without the model paying **any cost or overhead** to hide it. Reasoning in latent space is one example. Hidden reasoning of this kind does not, by itself, show that a model is *actively trying* to hide its misalignment from a monitor.
 
-### Four Families of Hidden Reasoning
+### Forms of Hidden Reasoning
 
-Hidden reasoning can be organised into **four families**.
+Hidden reasoning can take the following forms.
 
 - **Neuralese.** Arbitrary-depth reasoning in high-dimensional latent space, enabled by recurrence. Instead of writing each intermediate step as a sampled token, the model feeds its internal hidden state straight back into itself as the input for the next step, as in Coconut<d-cite key="hao2024coconut"></d-cite>. Each step can carry far more information than a single word, but none of it is ever written out, so there is no text for a monitor to read.
-- **Hidden parallelised reasoning.** Hidden parallelised reasoning occurs when a model generates a visible CoT while simultaneously performing additional computations in its internal activation space. Consequently, the visible reasoning trace may not capture all the information causally responsible for the final output. It takes three forms.
+- **Hidden parallelised reasoning.** Hidden parallelised reasoning occurs when a model generates a visible CoT while simultaneously performing additional computations in its internal activation space. Consequently, the visible reasoning trace may not capture all the information causally responsible for the final output.
   - *Partial verbalisation.* The model verbalises some computational steps while retaining other important intermediate variables or conclusions exclusively in its internal activations. The visible CoT is partially load-bearing but does not provide a complete representation of the underlying computation.
   - *Hidden use of test-time compute.* The model uses additional computational operations during inference, with the visible CoT primarily facilitating or accompanying this computation rather than serving as the complete reasoning mechanism. This can allow more complex computations than a single forward pass would support.
   - *Epiphenomenal reasoning.* The model generates a CoT that is not causally involved in determining its final answer. The answer may already have been computed internally before the visible reasoning trace is generated. The text looks like reasoning, but Lanham et al.<d-cite key="lanham2023measuring"></d-cite> show that truncating or corrupting such a CoT often leaves the answer unchanged.
@@ -110,7 +110,7 @@ Hidden reasoning can be organised into **four families**.
     - *Language mixing.* The model alternates between or combines multiple natural languages within a single reasoning sequence. This can create interpretation difficulties for monitors that are less capable of understanding multilingual text.
     - *Alien language.* The model develops or uses an unfamiliar linguistic representation with novel vocabulary, grammar, or structural conventions. Such representations may be optimised for internal communication or computational efficiency rather than human readability.
     - *Jargon.* The model relies on specialised terminology and unfamiliar technical expressions.
-- **Dazzling.** The CoT is readable and may look entirely reasonable, but it misrepresents the reasoning that actually produced the answer, and it is shaped to get past the monitor. It takes three forms. In *post-hoc justification* the model writes a plausible rationale for a decision it reached on other grounds. In *manipulation* the text tries to persuade the monitor that the behaviour is acceptable. In *excessive verbosity* the relevant step is buried in so much text that a monitor is likely to miss it.
+- **Dazzling.** The CoT is readable and may look entirely reasonable, but it misrepresents the reasoning that actually produced the answer, and it is shaped to get past the monitor. In *post-hoc justification* the model writes a plausible rationale for a decision it reached on other grounds. In *manipulation* the text tries to persuade the monitor that the behaviour is acceptable. In *excessive verbosity* the relevant step is buried in so much text that a monitor is likely to miss it.
 
 ### The Cost of Concealment
 
@@ -140,7 +140,7 @@ These forms of hidden reasoning differ in their **marginal costs of concealment*
   </tbody>
 </table></div>
 <div class="caption">
-  Table 1. Forms of hidden reasoning, ordered by the cost a model pays to hide its reasoning and tested against our three criteria for steganography. ~ marks a partial or unclear case. The assignments are our synthesis.
+  Table 1. Forms of hidden reasoning, ordered by the cost a model pays to hide its reasoning and tested against our criteria for steganography. ~ marks a partial or unclear case. The assignments are our synthesis.
 </div>
 
 <div class="l-page">
@@ -276,7 +276,7 @@ Weighing all, **steganographic propensity in current models is conditional on op
   <iframe id="stego-map" src="{{ 'assets/html/2027-04-30-steganographic-potential/evidence-map.html' | relative_url }}" frameborder="0" scrolling="no" height="1100px" width="100%"></iframe>
 </div>
 <div class="caption">
-  Figure 10. Evidence map of steganography in language models. Each pill is one result, placed by the behaviour it tests (rows) and how the behaviour was elicited (columns); colour gives the direction of the finding and a star marks results that meet all three criteria. Placement and codings are our synthesis. Select a pill for its finding, caveat and source.
+  Figure 10. Evidence map of steganography in language models. Each pill is one result, placed by the behaviour it tests (rows) and how the behaviour was elicited (columns); colour gives the direction of the finding and a star marks results that meet all of our criteria. Placement and codings are our synthesis. Select a pill for its finding, caveat and source.
 </div>
 
 As future models become more generally capable, it is reasonable to expect a corresponding uplift in their steganographic capabilities. The current capability evidence suggests that models cannot coordinate on or discover encoding schemes by default. They need considerable scaffolding and generous affordances before they can execute one. The propensity evidence is still limited, and the coin-flip and arithmetic tasks of Skaf et al.<d-cite key="skaf2025large"></d-cite> are its most solid pieces. Overall, models' search for steganographic solutions is limited mainly by an **exploration bottleneck**: RL rarely discovers a working encoding unaided. This evidence must nonetheless be read with caution. Skaf et al. is, at best, a natural-elicitation experiment on an RL-trained model organism, and natural elicitation in this strict sense does not establish a general propensity. A *general propensity* would be a stable tendency to encode information steganographically that holds across tasks and deployment conditions. For example, sycophancy holds across various contexts without the user nudging the model towards the behaviour of interest. **We argue that steganographic propensities have not yet reached this level of generality.** Skaf et al. nonetheless provide useful evidence about which training pressures might increase steganographic propensity.
