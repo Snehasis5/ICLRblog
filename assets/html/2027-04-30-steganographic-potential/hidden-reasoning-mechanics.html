@@ -17,7 +17,8 @@
 .mx .cc circle{fill:#E3E2DD;transition:fill .35s}.mx .cc.on circle{fill:#FAC775}
 .mx .cc text{font-size:11px;fill:#412402;opacity:0;transition:opacity .35s}.mx .cc.on text{opacity:1}
 .mx .fb{fill:none;stroke:#C9C7BF;stroke-width:2;transition:stroke .35s}
-.mx .fb.on{stroke:#2563EB}.mx .fb.vec{stroke:#7F77DD;stroke-dasharray:5 4}.mx .fb.car{stroke:#1D9E75}.mx .fb.cut{stroke:#D3D1C7;stroke-dasharray:2 4}
+.mx .fb.on{stroke:#2563EB;stroke-dasharray:7 5;animation:flow 0.9s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}
+.mx .ctl{display:flex;align-items:center;gap:10px;margin:-2px 0 8px;font-size:12px;color:var(--fg2)}.mx .ctl button{font:12px inherit;border:0.5px solid var(--ln);background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--fg)}.mx .prog{flex:1;height:3px;background:#EEEDE8;border-radius:2px;overflow:hidden}.mx .prog i{display:block;height:100%;width:0;background:#1D9E75}.mx .fb.vec{stroke:#7F77DD;stroke-dasharray:5 4}.mx .fb.car{stroke:#1D9E75}.mx .fb.cut{stroke:#D3D1C7;stroke-dasharray:2 4}
 .mx .hid{font-size:11px;fill:#085041;opacity:0;transition:opacity .4s}.mx .hid.in{opacity:1}
 .mx .mon{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .mx .stream{font-family:var(--font-mono,ui-monospace,monospace);font-size:13px;padding:6px 10px;border:0.5px solid var(--ln);border-radius:8px;flex:1;min-width:200px}
@@ -26,7 +27,7 @@
 .mx .note{font-size:13px;color:var(--fg2);line-height:1.55;margin-top:8px;min-height:40px}
 </style>
 <div class="mx">
-<div class="tabs" id="tabs"></div>
+<div class="tabs" id="tabs"></div><div class="ctl"><button id="auto">❚❚ Pause tour</button><div class="prog"><i id="pr"></i></div><span id="cnt"></span></div>
 <svg id="sv" viewBox="0 0 680 400" width="100%" role="img" aria-label="Unrolled transformer showing where computation and hidden information live for the selected category">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5"/></marker></defs>
@@ -74,9 +75,15 @@ function play(i){T.forEach(clearTimeout);T=[];cur=i;const s=S[i];$('g').innerHTM
   if(hid)at(tt,()=>hid.classList.add('in'));
   if(fb)at(tt,()=>fb.classList.add('on',...(s.cut?['cut']:c[4]==='vec'?['vec']:c[4]==='car'?['car']:[])));tt+=450;});
  if(S[i].cols.every(c=>c[4]==='vec'||c===S[i].cols[S[i].cols.length-1])&&s.c===4)at(tt-200,()=>{$('stream').textContent='(no tokens until the answer) 34';});
- at(tt,()=>{$('bd').className='bd b-'+s.mon[0];$('bd').textContent=s.mon[1];$('note').textContent=s.note;});}
-tabs.querySelectorAll('.tb').forEach(b=>b.onclick=()=>play(+b.dataset.i));
-$('sv').onclick=()=>play(cur);
+ at(tt,()=>{$('bd').className='bd b-'+s.mon[0];$('bd').textContent=s.mon[1];$('note').textContent=s.note;});
+ const total=tt+3200;const pr=$('pr');pr.style.transition='none';pr.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{pr.style.transition=auto?`width ${total}ms linear`:'none';pr.style.width=auto?'100%':'0'}));
+ $('cnt').textContent=(i+1)+' / '+S.length;
+ at(total,()=>{if(auto)play((i+1)%S.length)});}
+let auto=true;
+function setAuto(v){auto=v;$('auto').textContent=v?'❚❚ Pause tour':'▶ Play tour';}
+$('auto').onclick=()=>{setAuto(!auto);if(auto)play((cur+1)%S.length);else{const pr=$('pr');pr.style.transition='none';pr.style.width='0';}};
+tabs.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{setAuto(false);play(+b.dataset.i)});
+$('sv').onclick=()=>{setAuto(false);play(cur)};
 play(0);})();
 </script>
 </body></html>
