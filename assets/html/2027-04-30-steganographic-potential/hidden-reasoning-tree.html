@@ -28,6 +28,10 @@ svg{width:100%;height:auto;display:block}
 .rw a{color:#0F6E56;font-weight:600;text-decoration:none}.rw a:hover{text-decoration:underline}
 .rw span{color:#4A463F}
 .gap{font:italic 12.5px/1.45 -apple-system,'Segoe UI',Arial,sans-serif;color:#8A520C;background:#FBF1E1;border-radius:6px;padding:6px 9px;margin:0 0 8px}
+.ctl{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif;color:var(--muted)}
+.ctl button{font:12px -apple-system,'Segoe UI',Arial,sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;cursor:pointer;color:var(--ink)}
+.prog{flex:1;height:3px;background:#ECE6D8;border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#0F6E56}
+.leaf.pulse .dot{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{r:7}}
 /* svg */
 .blob{cursor:pointer;transition:opacity .25s,filter .25s}
 .blob:hover{filter:brightness(1.04) saturate(1.08)}
@@ -46,7 +50,7 @@ svg{width:100%;height:auto;display:block}
 .axis text{font:11px -apple-system,'Segoe UI',Arial,sans-serif;fill:var(--muted)}
 </style></head><body>
 <div class="wrap">
- <div class="tree"><svg id="sv" viewBox="0 0 880 940" role="img" aria-label="Interactive tree of hidden reasoning forms, ordered by the cost of hiding"></svg></div>
+ <div class="tree"><div class="ctl"><button id="tour">❚❚ Pause tour</button><div class="prog"><i id="pr"></i></div><span id="cnt"></span></div><svg id="sv" viewBox="0 0 880 940" role="img" aria-label="Interactive tree of hidden reasoning forms, ordered by the cost of hiding"></svg></div>
  <div class="panel" id="pn"></div>
 </div>
 <script>
@@ -165,6 +169,13 @@ function show(k){
 window.show=show;
 function report(){try{parent.postMessage({hrTreeHeight:Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)+4},'*')}catch(e){}}
 new ResizeObserver(report).observe(document.querySelector('.wrap'));
-sv.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)show(t.getAttribute('data-k'))});
-show('root');
+const TOUR=['root','neu','hpr','pv','ttc','epi','drift','cmp','mix','ali','jar','daz','phj','man','vrb','lex','cip','lay','sem'];
+let ti=0,auto=true,timer=null;const DWELL=4200;
+function bar(){const pr=document.getElementById('pr');pr.style.transition='none';pr.style.width='0';if(!auto)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{pr.style.transition=`width ${DWELL}ms linear`;pr.style.width='100%'}))}
+function step(){if(!auto)return;show(TOUR[ti]);document.querySelectorAll('.leaf').forEach(l=>l.classList.toggle('pulse',l.dataset.k===TOUR[ti]));
+ document.getElementById('cnt').textContent=(ti+1)+' / '+TOUR.length;bar();ti=(ti+1)%TOUR.length;timer=setTimeout(step,DWELL)}
+function setAuto(v){auto=v;document.getElementById('tour').textContent=v?'❚❚ Pause tour':'▶ Play tour';clearTimeout(timer);if(v)step();else{bar();document.querySelectorAll('.leaf').forEach(l=>l.classList.remove('pulse'))}}
+document.getElementById('tour').onclick=()=>setAuto(!auto);
+sv.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){setAuto(false);show(t.getAttribute('data-k'))}});
+show('root');setTimeout(step,1500);
 </script></body></html>
