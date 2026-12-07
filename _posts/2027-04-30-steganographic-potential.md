@@ -63,7 +63,10 @@ _styles: >
   .takeaway ul { margin: 0; padding-left: 1.2em; } .takeaway li { margin: 0.35em 0; font-weight: 500; }
   .l-page iframe { border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); }
   d-article figure img { border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-  .caption { font-size: 0.85em; line-height: 1.5; }
+  .caption { font-size: 0.85em; line-height: 1.5; margin-top: 0.4em; margin-bottom: 2em; }
+  d-article figure { margin-bottom: 0 !important; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 640px) { d-article table.stego-tax { font-size: 12px; } d-article .stego-tax th:nth-child(2), d-article .stego-tax td:nth-child(2) { display: none; } d-article .stego-tax th, d-article .stego-tax td { padding: 4px 3px; font-size: 11.5px !important; } }
   .stego-tax { width: 100%; border-collapse: collapse; font-size: 0.78em; line-height: 1.3; }
   .stego-tax th { text-align: left; font-weight: 600; padding: 4px 6px; border-bottom: 2px solid var(--global-text-color); vertical-align: bottom; }
   .stego-tax td { padding: 4px 6px; border-bottom: 1px solid var(--global-divider-color); vertical-align: top; }
@@ -120,7 +123,7 @@ These forms of hidden reasoning differ in their **marginal costs of concealment*
 </div>
  The steganographic gap of Anwar et al.<d-cite key="anwar2026decision"></d-cite> captures the recoverability dimension. Table 1 applies these criteria.
 
-<table class="stego-tax">
+<div class="table-wrap"><table class="stego-tax">
   <thead>
     <tr><th>Form</th><th>Hidden in</th><th>Cost</th><th>Load-<br>bearing</th><th>Passes<br>monitor</th><th>Decod-<br>able</th><th>Stego?</th></tr>
   </thead>
@@ -135,7 +138,7 @@ These forms of hidden reasoning differ in their **marginal costs of concealment*
     <tr><td>Semantic steganography</td><td>Meaning, framing</td><td>Highest</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="vy">Yes</td></tr>
     <tr><td>Semantic drift</td><td>Repurposed words</td><td>Unknown</td><td class="p">?</td><td class="p">~</td><td class="p">?</td><td class="vo">Open</td></tr>
   </tbody>
-</table>
+</table></div>
 <div class="caption">
   Table 1. Forms of hidden reasoning from Arike et al.<d-cite key="arike2025taxonomy"></d-cite>, ordered by the cost a model pays to hide its reasoning and tested against our three criteria for steganography. ~ marks a partial or unclear case. The assignments are our synthesis.
 </div>
