@@ -93,10 +93,10 @@ The terms *hidden reasoning* and *steganography* have so far been used interchan
 
 ### Four Families of Hidden Reasoning
 
-Arike et al.<d-cite key="arike2025taxonomy"></d-cite> organise hidden reasoning into **four families**.
+Hidden reasoning can be organised into **four families**.
 
 - **Neuralese.** Arbitrary-depth reasoning in high-dimensional latent space, enabled by recurrence. Instead of writing each intermediate step as a sampled token, the model feeds its internal hidden state straight back into itself as the input for the next step, as in Coconut<d-cite key="hao2024coconut"></d-cite>. Each step can carry far more information than a single word, but none of it is ever written out, so there is no text for a monitor to read.
-- **Hidden parallelised reasoning.** Hidden parallelised reasoning occurs when a model generates a visible CoT while simultaneously performing additional computations in its internal activation space. Consequently, the visible reasoning trace may not capture all the information causally responsible for the final output. Arike et al. distinguish three forms.
+- **Hidden parallelised reasoning.** Hidden parallelised reasoning occurs when a model generates a visible CoT while simultaneously performing additional computations in its internal activation space. Consequently, the visible reasoning trace may not capture all the information causally responsible for the final output. It takes three forms.
   - *Partial verbalisation.* The model verbalises some computational steps while retaining other important intermediate variables or conclusions exclusively in its internal activations. The visible CoT is partially load-bearing but does not provide a complete representation of the underlying computation.
   - *Hidden use of test-time compute.* The model uses additional computational operations during inference, with the visible CoT primarily facilitating or accompanying this computation rather than serving as the complete reasoning mechanism. This can allow more complex computations than a single forward pass would support.
   - *Epiphenomenal reasoning.* The model generates a CoT that is not causally involved in determining its final answer. The answer may already have been computed internally before the visible reasoning trace is generated. The text looks like reasoning, but Lanham et al.<d-cite key="lanham2023measuring"></d-cite> show that truncating or corrupting such a CoT often leaves the answer unchanged.
@@ -110,7 +110,7 @@ Arike et al.<d-cite key="arike2025taxonomy"></d-cite> organise hidden reasoning 
     - *Language mixing.* The model alternates between or combines multiple natural languages within a single reasoning sequence. This can create interpretation difficulties for monitors that are less capable of understanding multilingual text.
     - *Alien language.* The model develops or uses an unfamiliar linguistic representation with novel vocabulary, grammar, or structural conventions. Such representations may be optimised for internal communication or computational efficiency rather than human readability.
     - *Jargon.* The model relies on specialised terminology and unfamiliar technical expressions.
-- **Dazzling.** The CoT is readable and may look entirely reasonable, but it misrepresents the reasoning that actually produced the answer, and it is shaped to get past the monitor. Arike et al. name three forms. In *post-hoc justification* the model writes a plausible rationale for a decision it reached on other grounds. In *manipulation* the text tries to persuade the monitor that the behaviour is acceptable. In *excessive verbosity* the relevant step is buried in so much text that a monitor is likely to miss it.
+- **Dazzling.** The CoT is readable and may look entirely reasonable, but it misrepresents the reasoning that actually produced the answer, and it is shaped to get past the monitor. It takes three forms. In *post-hoc justification* the model writes a plausible rationale for a decision it reached on other grounds. In *manipulation* the text tries to persuade the monitor that the behaviour is acceptable. In *excessive verbosity* the relevant step is buried in so much text that a monitor is likely to miss it.
 
 ### The Cost of Concealment
 
@@ -140,21 +140,21 @@ These forms of hidden reasoning differ in their **marginal costs of concealment*
   </tbody>
 </table></div>
 <div class="caption">
-  Table 1. Forms of hidden reasoning from Arike et al.<d-cite key="arike2025taxonomy"></d-cite>, ordered by the cost a model pays to hide its reasoning and tested against our three criteria for steganography. ~ marks a partial or unclear case. The assignments are our synthesis.
+  Table 1. Forms of hidden reasoning, ordered by the cost a model pays to hide its reasoning and tested against our three criteria for steganography. ~ marks a partial or unclear case. The assignments are our synthesis.
 </div>
 
 <div class="l-page">
   <iframe src="{{ 'assets/html/2027-04-30-steganographic-potential/hidden-reasoning-mechanics.html' | relative_url }}" frameborder="0" scrolling="no" height="780px" width="100%"></iframe>
 </div>
 <div class="caption">
-  Figure 2. Where hidden reasoning lives, shown on an unrolled transformer solving the same task. Each tab shows how one category of the taxonomy moves information through the residual stream and the sampled tokens. Categories follow Arike et al.<d-cite key="arike2025taxonomy"></d-cite>; the illustrations are ours.
+  Figure 2. Where hidden reasoning lives, shown on an unrolled transformer solving the same task. Each tab shows how one category of the taxonomy moves information through the residual stream and the sampled tokens. The illustrations are ours.
 </div>
 
 <div class="l-page">
   <iframe id="hr-tree" src="{{ 'assets/html/2027-04-30-steganographic-potential/hidden-reasoning-tree.html' | relative_url }}" frameborder="0" scrolling="no" height="760px" width="100%"></iframe>
 </div>
 <div class="caption">
-  Figure 3. The hidden reasoning tree. Families follow Arike et al.<d-cite key="arike2025taxonomy"></d-cite>, and height orders each form by the cost a model pays to hide its reasoning, so only the crown meets our definition of steganography. Click any branch for its definition, its row of Table 1, and work that studies that form.
+  Figure 3. The hidden reasoning tree. Height orders each form by the cost a model pays to hide its reasoning, so only the crown meets our definition of steganography. Click any branch for its definition, its row of Table 1, and work that studies that form.
 </div>
 
 ## Capability versus Propensity
@@ -290,3 +290,5 @@ As future models become more generally capable, it is reasonable to expect a cor
     }
   });
 </script>
+
+<span style="display:none"><d-cite key="arike2025taxonomy"></d-cite></span>
