@@ -29,7 +29,6 @@ toc:
       - name: A Theoretical Ceiling
       - name: Prompting Affordances
       - name: Tool Affordances
-      - name: Memory Affordances
       - name: Fine-tuning Affordances
   - name: The Propensity Frontier
     subsections:
@@ -191,10 +190,6 @@ A second line of work investigates steganographic capability acquisition through
 
 - Rippin et al.<d-cite key="rippin2026tool"></d-cite> show that **tool access turns steganography from a cognitive skill into an engineering task**. Given sandboxed code execution, file system access, package installation and a sub-model that returns log probabilities, agents built working undetectable schemes, and added a sub-model themselves when it was missing. *Coordination without tools remains the bottleneck:* agents often agree on the broad family of scheme, but rarely on the full algorithm together with all its hyperparameters.
 - Motwani et al.<d-cite key="motwani2024secret"></d-cite> report the same effect for cryptographic primitives. GPT-4 alone could not perform symmetric-key encryption, but with a code interpreter it could encrypt and compute minimum entropy couplings.
-
-### Memory Affordances
-
-- Mukhopadhyay and Nair<d-cite key="mukhopadhyay2026stegomemory"></d-cite> extend the channel across sessions through agentic memory. In SHADE-Arena-style tasks, a malicious side task instructs the agent to hide a secret string in a benign response so that it can be recovered in a later session. Across 14,000 trials covering 13 models and 7 schemes, **41.2%** of trials encoded the payload but only **20.1%** recovered it exactly, and **14.4%** did so while also completing the main task and passing the oversight judge. *Persistence through the memory-write step, rather than retrieval, is the main bottleneck.*
 
 ### Fine-tuning Affordances
 
