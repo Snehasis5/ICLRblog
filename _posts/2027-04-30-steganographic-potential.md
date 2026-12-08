@@ -1,6 +1,6 @@
 ---
 layout: distill
-title: The Evidence So Far for Steganographic Potential in Frontier LLMs
+title: "Do Frontier LLMs Reason Steganographically? A Review of the Evidence"
 description: >-
   Monitoring chains of thought (CoT) offers a promising detection surface for identifying misalignment.
   However, a potential threat to monitorability arises when models encode misaligned reasoning using steganography.
